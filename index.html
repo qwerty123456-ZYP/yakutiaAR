@@ -158,7 +158,6 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 .section-head h2 { font-size: clamp(2.8rem, 6vw, 4.5rem); color: var(--green-dark); }
 .kicker{font-size:1.2rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:800; margin-bottom:12px; display:block; text-align: center;}
 
-/* БЕЛАЯ ПОДЛОЖКА ДЛЯ СЕКЦИИ "О САЙТЕ" */
 .about-inner{
   max-width:900px; 
   margin-inline:auto; 
@@ -205,6 +204,21 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
   line-height: 1.5;
 }
 .card-extra strong { color: var(--green-dark); }
+
+/* НОВАЯ КНОПКА ЗВУКА ДЛЯ ХОМУСА */
+.btn-sound {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; padding: 14px; margin-bottom: 15px;
+  background: #e8f4ec; color: var(--green-dark); border: 2px solid var(--green);
+  border-radius: 12px; font-family: inherit; font-size: 1.2rem; font-weight: bold;
+  cursor: pointer; transition: 0.3s;
+}
+.btn-sound:hover { background: var(--green); color: #fff; }
+.btn-sound svg { width: 24px; height: 24px; fill: currentColor; }
+.btn-sound.playing { background: var(--green); color: #fff; }
+.btn-sound .icon-pause { display: none; }
+.btn-sound.playing .icon-play { display: none; }
+.btn-sound.playing .icon-pause { display: block; }
 
 .card-actions { display: flex; gap: 12px; }
 .btn-action {
@@ -264,6 +278,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   .card-desc { font-size: 1.2rem; }
   
   .card-extra { font-size: 1rem; padding: 12px; }
+  .btn-sound { font-size: 1rem; padding: 10px; }
   
   .card-actions { flex-direction: column; gap: 10px; }
   .btn-action { width: 100%; padding: 14px 10px; font-size: 1.1rem; }
@@ -281,8 +296,8 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
 <div class="bg-image-layer"></div>
 <div class="bg-overlay-layer"></div>
 
-<!-- КНОПКА МУЗЫКИ (ЗАКРЕПЛЕНА СЛЕВА) -->
-<button id="musicToggle" class="music-btn" title="Включить/выключить музыку">
+<!-- КНОПКА ФОНОВОЙ МУЗЫКИ (ЗАКРЕПЛЕНА СЛЕВА) -->
+<button id="musicToggle" class="music-btn" title="Включить/выключить фоновую музыку">
   <svg class="icon-off" viewBox="0 0 24 24">
     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
     <line x1="23" y1="9" x2="17" y2="15"></line>
@@ -381,6 +396,14 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
             <div class="card-extra" data-ru="<strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды. Считается, что его звук очищает душу, изгоняет злых духов и соединяет человека с природой." data-sah="<strong>Материал:</strong> тимир. <strong>Туттуллуута:</strong> оонньуу, үгэс. Кини дорҕооно дууһаны ыраастыыр, айыыны-күтүөнү тэйитэр уонна киһини айылҕалыын холбуур диэн ааҕыллар.">
               <strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды. Считается, что его звук очищает душу и изгоняет злых духов.
             </div>
+            
+            <!-- КНОПКА ЗВУКА ХОМУСА -->
+            <button class="btn-sound" id="khomusSoundBtn">
+              <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              <span data-ru="Слушать звучание" data-sah="Дорҕоону истиэххэ">Слушать звучание</span>
+            </button>
+
             <div class="card-actions">
               <button class="btn-action btn-3d" type="button" data-name-ru="Варган" data-name-sah="Хомус" data-model="models/khomus.glb">
                 <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
@@ -499,10 +522,12 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   </div>
 </div>
 
-<!-- ФОНОВАЯ МУЗЫКА -->
+<!-- АУДИОФАЙЛЫ -->
 <audio id="bg-music" loop>
   <source src="audio/music.mp3" type="audio/mpeg">
 </audio>
+<!-- Звук хомуса (положите файл khomus.mp3 в папку audio) -->
+<audio id="khomus-sound" src="audio/khomus.mp3" preload="auto"></audio>
 
 <script>
 (function () {
@@ -578,34 +603,61 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   document.getElementById('modalClose').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
 
-  // --- МУЗЫКА ---
-  var audio = document.getElementById('bg-music');
+  // --- ФОНОВАЯ МУЗЫКА ---
+  var bgAudio = document.getElementById('bg-music');
   var musicBtn = document.getElementById('musicToggle');
-  var isPlaying = false;
+  var isBgPlaying = false;
 
-  function playAudio() {
-    audio.play().then(() => {
-      isPlaying = true;
+  function playBgAudio() {
+    bgAudio.play().then(() => {
+      isBgPlaying = true;
       musicBtn.classList.add('playing');
     }).catch(e => console.log("Автовоспроизведение заблокировано браузером"));
   }
 
-  function pauseAudio() {
-    audio.pause();
-    isPlaying = false;
+  function pauseBgAudio() {
+    bgAudio.pause();
+    isBgPlaying = false;
     musicBtn.classList.remove('playing');
   }
 
   function enableAudio() {
-    if (!isPlaying) { playAudio(); }
+    if (!isBgPlaying) { playBgAudio(); }
     document.removeEventListener('click', enableAudio);
   }
   document.addEventListener('click', enableAudio);
 
   musicBtn.addEventListener('click', function(e) {
     e.stopPropagation(); 
-    if (audio.paused) { playAudio(); } else { pauseAudio(); }
+    if (bgAudio.paused) { playBgAudio(); } else { pauseBgAudio(); }
   });
+
+  // --- ЗВУК ХОМУСА ---
+  var khomusSound = document.getElementById('khomus-sound');
+  var khomusSoundBtn = document.getElementById('khomusSoundBtn');
+
+  if (khomusSoundBtn && khomusSound) {
+    khomusSoundBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      
+      if (khomusSound.paused) {
+        // Приглушаем фоновую музыку, чтобы не было каши
+        if (bgAudio && !bgAudio.paused) { pauseBgAudio(); }
+        
+        khomusSound.play();
+        this.classList.add('playing');
+      } else {
+        khomusSound.pause();
+        khomusSound.currentTime = 0;
+        this.classList.remove('playing');
+      }
+    });
+
+    // Когда звук заканчивается, кнопка возвращается в исходное состояние
+    khomusSound.addEventListener('ended', function() {
+      khomusSoundBtn.classList.remove('playing');
+    });
+  }
 
   applyLang('sah');
 })();

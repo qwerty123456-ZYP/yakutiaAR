@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="sah">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Сахалыы AR — Культура Саха</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+<style>
+/* ============================================================
+   ЦВЕТА И ПЕРЕМЕННЫЕ
+   ============================================================ */
+:root{
+  --bg-overlay: rgba(253, 251, 247, 0.80); 
+  --card:       #ffffff;
+  --ink:        #1a2f25; 
+  --ink-soft:   #4a5e53;
+  --green:      #2c6e49; 
+  --green-dark: #1f5235;
+  --gold:       #d4a017; 
+  --line:       #e0dbcd;
+  --radius:     20px;
+}
+
+*{box-sizing:border-box;} 
+html{scroll-behavior:smooth; height: 100%;}
+
+body{
+  margin:0; 
+  font-family: "Times New Roman", Times, serif; 
+  color:var(--ink); 
+  line-height:1.6;
+  height: 100%;
+  background-color: #f4ecdd; 
+  background-image: url('images/ornament.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  z-index: -1;
+  backdrop-filter: blur(1px);
+}
+
+h1,h2,h3,h4{font-family: "Times New Roman", Times, serif; line-height:1.2; margin:0 0 .5em;}
+p{margin:0 0 1em} 
+a{color:inherit; text-decoration: none;} 
+img,svg{max-width:100%}
+.wrap{width:min(1200px, 100% - 40px); margin-inline:auto;}
+
+/* ============================================================
+   УПРАВЛЕНИЕ: ЯЗЫК И МУЗЫКА
+   ============================================================ */
+.top-controls {
+  position: fixed; top: 20px; right: 20px; z-index: 100;
+  display: flex; gap: 15px; align-items: center;
+}
+.lang-switch{
+  display:flex; border:2px solid var(--green); border-radius:999px; overflow:hidden; background: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.lang-switch button{
+  font:inherit; font-family: "Times New Roman", Times, serif; font-size:1rem; font-weight: 700; border:0; background:transparent; cursor:pointer; 
+  padding:10px 20px; color:var(--green); transition:.2s;
+}
+.lang-switch button:hover{background: #f0f7f3;}
+.lang-switch button.active{background:var(--green); color:#fff;}
+
+/* ============================================================
+   КНОПКА МУЗЫКИ (Только контур, без заливки)
+   ============================================================ */
+.music-btn {
+  width: 52px; height: 52px; 
+  border-radius: 50%; 
+  border: 2px solid var(--gold); 
+  background: var(--green-dark); 
+  cursor: pointer; 
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15); 
+  transition: all 0.3s ease;
+  padding: 0; 
+}
+
+.music-btn:hover { 
+  transform: scale(1.08);
+  background: var(--green);
+  box-shadow: 0 6px 20px rgba(44, 110, 73, 0.4);
+}
+
+/* Настройки для иконок (SVG) */
+.music-btn svg {
+  width: 26px;
+  height: 26px;
+  fill: none; /* Убрали заливку, теперь это просто контур */
+  stroke: var(--gold); /* Желтый контур */
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: 0.3s;
+}
+
+/* Логика переключения иконок */
+.music-btn .icon-on { display: none; }
+.music-btn .icon-off { display: block; }
+
+.music-btn.playing .icon-on { display: block; }
+.music-btn.playing .icon-off { display: none; }
+
+
+/* ============================================================
+   ГЛАВНЫЙ ЭКРАН
+   ============================================================ */
+.hero{
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 20px;
+}
+.hero h1{
+  font-size:clamp(2.5rem, 6vw, 5.5rem); 
+  max-width:20ch; margin-inline:auto; margin-bottom:24px; 
+  line-height: 1.1; color: var(--green-dark);
+}
+.hero h1 em{font-style:normal; color:var(--gold);}
+.hero p.lead{
+  font-size: 1.4rem; 
+  max-width:50ch; margin:0 auto 40px; color:var(--ink-soft); 
+}
+
+.hero-nav {
+  display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 20px;
+}
+.hero-nav a {
+  display: inline-block; padding: 12px 28px; font-size: 1.1rem; font-weight: bold;
+  color: var(--green-dark); border: 2px solid var(--green); border-radius: 999px;
+  transition: 0.3s; background: #fff;
+}
+.hero-nav a:hover {
+  background: var(--green); color: #fff; transform: translateY(-3px);
+  box-shadow: 0 8px 20px -8px rgba(44, 110, 73, 0.5);
+}
+
+/* ============================================================
+   СЕКЦИИ
+   ============================================================ */
+section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
+.section-head{text-align:center; max-width:62ch; margin:0 auto 50px}
+.section-head h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--green-dark); }
+.kicker{font-size:1rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:800; margin-bottom:12px; display:block;}
+
+.about-inner{max-width:800px; margin-inline:auto; text-align:center;}
+.about-inner p { font-size: 1.2rem; color: var(--ink-soft); line-height: 1.8;}
+
+.steps{display:flex; flex-wrap: wrap; justify-content: center; gap:24px;}
+.step{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:32px; width: 320px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05);}
+.step-num{display:inline-flex; align-items:center; justify-content:center; width:50px; height:50px; border-radius:50%; background:#f0f7f3; color:var(--green); font-size:1.5rem; font-weight:700; margin-bottom:20px;}
+.step h3 { font-size: 1.5rem; color: var(--green-dark); }
+.step p { font-size: 1.1rem; color: var(--ink-soft); }
+
+/* ============================================================
+   ОБЪЕКТЫ
+   ============================================================ */
+.objects-section { background: rgba(255, 255, 255, 0.4); }
+.grid{display:flex; flex-wrap: wrap; justify-content: center; gap: 30px;}
+
+.card{
+  width: 340px; max-width: 100%;
+  background:var(--card); border: 1px solid var(--line); border-radius:var(--radius); 
+  overflow:hidden; display:flex; flex-direction:column; 
+  transition:transform .3s, box-shadow .3s;
+  box-shadow: 0 10px 30px -15px rgba(0,0,0,0.1);
+}
+.card:hover{transform:translateY(-8px); box-shadow:0 20px 40px -15px rgba(44, 110, 73, 0.2); border-color: var(--green);}
+.card-art{position:relative; background:#f9f9f9; border-bottom:1px solid var(--line); height: 280px; display:flex; align-items:center; justify-content:center; overflow: hidden;}
+.object-photo{width: 100%; height: 100%; object-fit: contain; padding: 20px;}
+.ar-badge{position:absolute; top:15px; right:15px; background:var(--gold); color:#fff; font-size:.85rem; font-weight:800; padding:6px 14px; border-radius:999px; z-index: 2; letter-spacing: 1px;}
+
+.card-body{padding:24px; display:flex; flex-direction:column; flex:1}
+.card-body h3{font-size:1.6rem; margin:0 0 10px; color: var(--green-dark);}
+.card-desc{color:var(--ink-soft); font-size:1.05rem; flex:1; margin:0 0 15px;}
+
+.card-extra {
+  background: #f9fbf9; padding: 12px; border-radius: 8px; font-size: 0.95rem;
+  color: #555; margin-bottom: 20px; border-left: 3px solid var(--gold);
+}
+.card-extra strong { color: var(--green-dark); }
+
+.card-actions { display: flex; gap: 10px; }
+.btn-action {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 10px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 1rem; font-weight: bold;
+  transition: .22s; border: 2px solid transparent; text-align: center;
+}
+.btn-3d { background: #f4f8f6; color: var(--green-dark); border-color: #dbe6e0; }
+.btn-3d:hover { background: #fff; border-color: var(--green); color: var(--green); }
+.btn-ar { background: var(--green); color: #fff; border-color: var(--green); }
+.btn-ar:hover { background: var(--green-dark); }
+
+/* ============================================================
+   МОДАЛЬНОЕ ОКНО 3D
+   ============================================================ */
+.modal{position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(26, 47, 37, 0.9); backdrop-filter:blur(5px);}
+.modal.open{display:flex;}
+.modal-box{background:#fff; border-radius:24px; width:min(800px,100%); height:min(600px, 90vh); position:relative; display:flex; flex-direction:column; overflow:hidden;}
+.modal-close{position:absolute; top:15px; right:15px; z-index:10; background:#fff; border:0; font-size:2rem; color: #333; cursor:pointer; padding:0 12px; border-radius:50%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); line-height: 1.3;}
+.modal-close:hover { background: #f0f0f0; }
+.modal-header{padding:20px; text-align:center; border-bottom:1px solid var(--line);}
+.modal-object{font-size:1.8rem; color:var(--green-dark); font-weight:bold; margin:0;}
+model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
+
+/* ============================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+   ============================================================ */
+@media (max-width: 768px){
+  .top-controls { top: 10px; right: 10px; gap: 10px; flex-direction: column; align-items: flex-end; }
+  .hero { min-height: 90vh; padding: 40px 15px; }
+  .hero h1 { font-size: 2.2rem; margin-bottom: 15px; }
+  .hero p.lead { font-size: 1.1rem; margin-bottom: 25px; }
+  .hero-nav { flex-direction: column; width: 100%; max-width: 300px; gap: 10px; }
+  .hero-nav a { width: 100%; padding: 12px 10px; font-size: 1rem; }
+  section { padding: 50px 0; }
+  .section-head { margin-bottom: 30px; }
+  .section-head h2 { font-size: 1.8rem; }
+  .step { width: 100%; padding: 24px; }
+  .about-inner p { font-size: 1.05rem; }
+  .card { width: 100%; }
+  .card-art { height: 240px; }
+  .card-body { padding: 20px; }
+  .card-body h3 { font-size: 1.4rem; }
+  .card-actions { flex-direction: column; gap: 8px; }
+  .btn-action { width: 100%; padding: 14px 10px; font-size: 1rem; }
+  .modal-box { height: 80vh; }
+  .modal-header { padding: 15px; }
+  .modal-object { font-size: 1.4rem; }
+  .modal-close { top: 10px; right: 10px; font-size: 1.5rem; }
+}
+</style>
+</head>
+<body id="top">
+
+<!-- УПРАВЛЕНИЕ: ЯЗЫК И МУЗЫКА -->
+<div class="top-controls">
+  <div class="lang-switch">
+    <button type="button" data-lang-btn="sah" class="active">Сахалыы</button>
+    <button type="button" data-lang-btn="ru">Русский</button>
+  </div>
+  
+  <!-- Кнопка музыки (только контуры) -->
+  <button id="musicToggle" class="music-btn" title="Включить/выключить музыку">
+    <!-- Иконка БЕЗ звука (по умолчанию) -->
+    <svg class="icon-off" viewBox="0 0 24 24">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <!-- Иконка СО звуком -->
+    <svg class="icon-on" viewBox="0 0 24 24">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
+</div>
+
+<main>
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <section class="hero">
+    <div class="wrap">
+      <h1>
+        <span data-ru="Живая культура Саха" data-sah="Саха тыыннаах культурата">Саха тыыннаах культурата</span><br>
+        <em data-ru="в дополненной реальности" data-sah="AR эйгэҕэ">AR эйгэҕэ</em>
+      </h1>
+      <p class="lead" data-ru="Пять предметов традиционного быта. Рассмотрите их вблизи и оживите с помощью камеры смартфона." data-sah="Саха былыргы олоҕун-дьаһаҕын биэс оҥоһуга. Кинилэри чугастык көр уонна смартфон камератынан олохтоо.">Саха былыргы олоҕун-дьаһаҕын биэс оҥоһуга. Кинилэри чугастык көр уонна смартфон камератынан олохтоо.</p>
+      
+      <div class="hero-nav">
+        <a href="#about" data-ru="О сайте" data-sah="Сайт туһунан">Сайт туһунан</a>
+        <a href="#how" data-ru="Как работать" data-sah="Хайдах үлэлиир">Хайдах үлэлиир</a>
+        <a href="#objects" data-ru="Объекты" data-sah="Оҥоһуктар">Оҥоһуктар</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- О САЙТЕ -->
+  <section id="about">
+    <div class="wrap about-inner">
+      <span class="kicker" data-ru="О сайте" data-sah="Сайт туһунан">Сайт туһунан</span>
+      <h2 data-ru="Сохраняем культуру" data-sah="Культураны харыстыыбыт">Культураны харыстыыбыт</h2>
+      <p data-ru="«Сахалыы AR» — просветительский проект, который знакомит с предметами традиционного быта народа Саха. Каждый объект оцифрован в 3D и доступен в дополненной реальности без специального оборудования." data-sah="«Сахалыы AR» — саха норуотун былыргы олоҕун-дьаһаҕын кытта билиһиннэрэр сырдатар бырайыак. Хас биирдии оҥоһук 3D-га оҥоһуллан, эбиллибит дьиҥнээхтээһиҥҥэ көстөр — анал тэрилэ суох.">
+        «Сахалыы AR» — просветительский проект, который знакомит с предметами традиционного быта народа Саха. Каждый объект оцифрован в 3D и доступен в дополненной реальности без специального оборудования.
+      </p>
+    </div>
+  </section>
+
+  <!-- КАК РАБОТАТЬ -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-ru="Инструкция" data-sah="Сүбэ">Инструкция</span>
+        <h2 data-ru="Как это работает" data-sah="Хайдах үлэлиир">Хайдах үлэлиир</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3 data-ru="Выберите объект" data-sah="Оҥоһугу тал">Оҥоһугу тал</h3>
+          <p data-ru="Листайте коллекцию и найдите предмет, который хотите рассмотреть." data-sah="Хомууру көр уонна көрүөхтээх оҥоһугу тал.">Хомууру көр уонна көрүөхтээх оҥоһугу тал.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3 data-ru="Нажмите кнопку" data-sah="Кнопканы бас">Кнопканы бас</h3>
+          <p data-ru="«Смотреть в 3D» откроет модель, а «Навести камеру» сразу включит AR." data-sah="«3D көр» моделы арыйар, «Камераны туруор» эбии AR-ы холбуур.">«3D көр» моделы арыйар, «Камераны туруор» эбии AR-ы холбуур.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3 data-ru="Изучайте" data-sah="Үөрэт">Үөрэт</h3>
+          <p data-ru="Вращайте 3D-модель мышкой или наведите камеру телефона." data-sah="3D-моделы эргит эбэтэр телефон камератынан көр.">3D-моделы эргит эбэтэр телефон камератынан көр.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОБЪЕКТЫ -->
+  <section id="objects" class="objects-section" style="border-bottom: none;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker" data-ru="Коллекция" data-sah="Хомуур">Хомуур</span>
+        <h2 data-ru="Объекты культуры" data-sah="Культура оҥоһуктара">Культура оҥоһуктара</h2>
+      </div>
+
+      <div class="grid">
+        <!-- 1. ХОМУС -->
+        <article class="card">
+          <div class="card-art">
+            <span class="ar-badge">AR</span>
+            <img src="images/khomus.png" alt="Хомус" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Хомус'">
+          </div>
+          <div class="card-body">
+            <h3><span data-ru="Хомус" data-sah="Хомус">Хомус</span></h3>
+            <p class="card-desc" data-ru="Древний язычковый музыкальный инструмент." data-sah="Былыргы тыллаах музыкальнай инструмент.">Былыргы тыллаах музыкальнай инструмент.</p>
+            <div class="card-extra" data-ru="<strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды." data-sah="<strong>Материал:</strong> тимир. <strong>Туттуллуута:</strong> оонньуу, үгэс.">
+              <strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды.
+            </div>
+            <div class="card-actions">
+              <button class="btn-action btn-3d" type="button" data-name-ru="Хомус" data-name-sah="Хомус" data-model="models/khomus.glb">
+                <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
+              </button>
+              <button class="btn-action btn-ar" type="button" data-name-ru="Хомус" data-name-sah="Хомус" data-model="models/khomus.glb">
+                <span data-ru="Навести камеру" data-sah="Камераны туруор">Камераны туруор</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. КАМЕЛЕК -->
+        <article class="card">
+          <div class="card-art">
+            <span class="ar-badge">AR</span>
+            <img src="images/kemelek.png" alt="Камелек" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Камелек'">
+          </div>
+          <div class="card-body">
+            <h3><span data-ru="Камелек" data-sah="Кэмэлэк">Кэмэлэк</span></h3>
+            <p class="card-desc" data-ru="Традиционный якутский очаг." data-sah="Саха былыргы кэмэлэгэ.">Саха былыргы кэмэлэгэ.</p>
+            <div class="card-extra" data-ru="<strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка." data-sah="<strong>Материал:</strong> буор, таас. <strong>Туттуллуута:</strong> ититии, ас астааһын.">
+              <strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка.
+            </div>
+            <div class="card-actions">
+              <button class="btn-action btn-3d" type="button" data-name-ru="Камелек" data-name-sah="Кэмэлэк" data-model="models/kemelek.glb">
+                <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
+              </button>
+              <button class="btn-action btn-ar" type="button" data-name-ru="Камелек" data-name-sah="Кэмэлэк" data-model="models/kemelek.glb">
+                <span data-ru="Навести камеру" data-sah="Камераны туруор">Камераны туруор</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. ЫТЫК -->
+        <article class="card">
+          <div class="card-art">
+            <span class="ar-badge">AR</span>
+            <img src="images/ytyk.png" alt="Ытык" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Ытык'">
+          </div>
+          <div class="card-body">
+            <h3><span data-ru="Ытык" data-sah="Ытык">Ытык</span></h3>
+            <p class="card-desc" data-ru="Священный предмет традиционного быта." data-sah="Ытык оҥоһук.">Ытык оҥоһук.</p>
+            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево, металл. <strong>Использование:</strong> обряды." data-sah="<strong>Материал:</strong> мас, тимир. <strong>Туттуллуута:</strong> үгэс.">
+              <strong>Материал:</strong> дерево, металл. <strong>Использование:</strong> обряды.
+            </div>
+            <div class="card-actions">
+              <button class="btn-action btn-3d" type="button" data-name-ru="Ытык" data-name-sah="Ытык" data-model="models/ytyk.glb">
+                <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
+              </button>
+              <button class="btn-action btn-ar" type="button" data-name-ru="Ытык" data-name-sah="Ытык" data-model="models/ytyk.glb">
+                <span data-ru="Навести камеру" data-sah="Камераны туруор">Камераны туруор</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. КЫТЫЙА -->
+        <article class="card">
+          <div class="card-art">
+            <span class="ar-badge">AR</span>
+            <img src="images/kytyia.png" alt="Кытыйа" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Кытыйа'">
+          </div>
+          <div class="card-body">
+            <h3><span data-ru="Кытыйа" data-sah="Кытыйа">Кытыйа</span></h3>
+            <p class="card-desc" data-ru="Деревянная чаша для кумыса." data-sah="Кымыс иһэр мас чааскы.">Кымыс иһэр мас чааскы.</p>
+            <div class="card-extra" data-ru="<strong>Материал:</strong> берёза. <strong>Использование:</strong> питьё кумыса." data-sah="<strong>Материал:</strong> хатыҥ. <strong>Туттуллуута:</strong> кымыс иһии.">
+              <strong>Материал:</strong> береза. <strong>Использование:</strong> питьё кумыса.
+            </div>
+            <div class="card-actions">
+              <button class="btn-action btn-3d" type="button" data-name-ru="Кытыйа" data-name-sah="Кытыйа" data-model="models/kytyia.glb">
+                <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
+              </button>
+              <button class="btn-action btn-ar" type="button" data-name-ru="Кытыйа" data-name-sah="Кытыйа" data-model="models/kytyia.glb">
+                <span data-ru="Навести камеру" data-sah="Камераны туруор">Камераны туруор</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. ЧОРООН -->
+        <article class="card">
+          <div class="card-art">
+            <span class="ar-badge">AR</span>
+            <img src="images/choroon.png" alt="Чороон" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Чороон'">
+          </div>
+          <div class="card-body">
+            <h3><span data-ru="Чороон" data-sah="Чороон">Чороон</span></h3>
+            <p class="card-desc" data-ru="Традиционный якутский кубок для кумыса." data-sah="Кымыс иһэр саха чорооно.">Кымыс иһэр саха чорооно.</p>
+            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево. <strong>Использование:</strong> праздники, ысыах." data-sah="<strong>Материал:</strong> мас. <strong>Туттуллуута:</strong> ыһыах, үөрүү.">
+              <strong>Материал:</strong> дерево. <strong>Использование:</strong> праздники, ысыах.
+            </div>
+            <div class="card-actions">
+              <button class="btn-action btn-3d" type="button" data-name-ru="Чороон" data-name-sah="Чороон" data-model="models/choroon.glb">
+                <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
+              </button>
+              <button class="btn-action btn-ar" type="button" data-name-ru="Чороон" data-name-sah="Чороон" data-model="models/choroon.glb">
+                <span data-ru="Навести камеру" data-sah="Камераны туруор">Камераны туруор</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- МОДАЛЬНОЕ ОКНО 3D -->
+<div class="modal" id="arModal">
+  <div class="modal-box">
+    <button class="modal-close" type="button" id="modalClose">×</button>
+    <div class="modal-header">
+      <h3 class="modal-object" id="arModalObject">—</h3>
+    </div>
+    <model-viewer id="3d-viewer" src="" ar ar-modes="webxr scene-viewer quick-look" camera-controls shadow-intensity="1">
+      <button slot="ar-button" style="display:none;">AR</button>
+    </model-viewer>
+  </div>
+</div>
+
+<!-- ФОНОВАЯ МУЗЫКА -->
+<audio id="bg-music" loop>
+  <source src="audio/music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+(function () {
+  'use strict';
+  
+  var currentLang = 'sah';
+  var modal = document.getElementById('arModal');
+  var modalObject = document.getElementById('arModalObject');
+  var modelViewer = document.getElementById('3d-viewer');
+
+  // --- ПЕРЕВОД ---
+  function applyLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-ru]').forEach(function (el) {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+    document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+    });
+  }
+  
+  document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () { 
+      applyLang(btn.getAttribute('data-lang-btn')); 
+    });
+  });
+
+  // --- 3D И AR ---
+  function openModal(btn, isAR) {
+    var nameRu = btn.getAttribute('data-name-ru');
+    var nameSah = btn.getAttribute('data-name-sah');
+    var modelPath = btn.getAttribute('data-model');
+
+    modalObject.textContent = currentLang === 'ru' ? nameRu : nameSah;
+    modelViewer.src = modelPath; 
+    
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    if (isAR) {
+      if (modelViewer.loaded) {
+        modelViewer.activateAR();
+      } else {
+        modelViewer.addEventListener('load', function onLoad() {
+          modelViewer.activateAR();
+          modelViewer.removeEventListener('load', onLoad);
+        });
+      }
+    }
+  }
+
+  document.querySelectorAll('.btn-3d').forEach(function (btn) {
+    btn.addEventListener('click', function () { openModal(this, false); });
+  });
+
+  document.querySelectorAll('.btn-ar').forEach(function (btn) {
+    btn.addEventListener('click', function () { openModal(this, true); });
+  });
+
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    modelViewer.src = ''; 
+  }
+  
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+  // --- МУЗЫКА ---
+  var audio = document.getElementById('bg-music');
+  var musicBtn = document.getElementById('musicToggle');
+  var isPlaying = false;
+
+  function playAudio() {
+    audio.play().then(() => {
+      isPlaying = true;
+      musicBtn.classList.add('playing');
+    }).catch(e => console.log("Автовоспроизведение заблокировано браузером"));
+  }
+
+  function pauseAudio() {
+    audio.pause();
+    isPlaying = false;
+    musicBtn.classList.remove('playing');
+  }
+
+  function enableAudio() {
+    if (!isPlaying) { playAudio(); }
+    document.removeEventListener('click', enableAudio);
+  }
+  document.addEventListener('click', enableAudio);
+
+  musicBtn.addEventListener('click', function(e) {
+    e.stopPropagation(); 
+    if (audio.paused) { playAudio(); } else { pauseAudio(); }
+  });
+
+  applyLang('sah');
+})();
+</script>
+</body>
+</html>

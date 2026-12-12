@@ -31,21 +31,19 @@ body{
   line-height:1.6;
   height: 100%;
   background-color: #f4ecdd; 
-  /* Убираем старый фон, теперь он в отдельных слоях */
 }
 
 /* ============================================================
-   ФИКСИРОВАННЫЙ ФОН (РЕШАЕТ БАГ С ПРОПАДАНИЕМ НА ТЕЛЕФОНАХ)
+   ФИКСИРОВАННЫЙ ФОН (СПЛОШНОЙ, БЕЗ ПОВТОРОВ)
    ============================================================ */
 .bg-image-layer {
   position: fixed;
   inset: 0;
   z-index: -2;
   background-image: url('images/ornament.jpg'); 
-  /* Увеличили узор (было 250px), теперь он крупнее */
-  background-size: 500px; 
+  background-size: cover; /* Растягивает картинку на весь экран */
   background-position: center;
-  background-repeat: repeat;
+  background-repeat: no-repeat; /* Убирает повторение */
 }
 .bg-overlay-layer {
   position: fixed;
@@ -65,24 +63,14 @@ img,svg{max-width:100%}
 .wrap{width:min(1200px, 100% - 40px); margin-inline:auto;}
 
 /* ============================================================
-   УПРАВЛЕНИЕ: ЯЗЫК (СПРАВА) И МУЗЫКА (СЛЕВА)
+   УПРАВЛЕНИЕ: МУЗЫКА (ФИКСИРОВАНА) И ЯЗЫК (В ПОТОКЕ)
    ============================================================ */
-.top-controls {
-  position: fixed; 
-  top: 20px; 
-  left: 0;
-  width: 100%;
-  padding: 0 20px;
-  box-sizing: border-box;
-  z-index: 100;
-  display: flex; 
-  justify-content: space-between;
-  align-items: flex-start;
-  pointer-events: none; 
-}
-.top-controls > * { pointer-events: auto; }
-
+/* Кнопка звука закреплена строго слева */
 .music-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
   width: 56px; height: 56px; 
   border-radius: 50%; 
   border: 2px solid var(--gold); 
@@ -108,6 +96,13 @@ img,svg{max-width:100%}
 .music-btn.playing .icon-on { display: block; }
 .music-btn.playing .icon-off { display: none; }
 
+/* Язык справа, но не закреплен (скроллится вместе с сайтом) */
+.lang-switch-wrapper {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
 .lang-switch{
   display:flex; 
   border:2px solid var(--green); 
@@ -124,21 +119,22 @@ img,svg{max-width:100%}
 .lang-switch button.active{background:var(--green); color:#fff;}
 
 /* ============================================================
-   ГЛАВНЫЙ ЭКРАН (Увеличенные шрифты + Центрирование)
+   ГЛАВНЫЙ ЭКРАН
    ============================================================ */
 .hero{
   min-height: 100vh;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center; padding: 20px;
+  position: relative;
 }
 .hero h1{
-  font-size:clamp(3.5rem, 8vw, 6.5rem); /* +50% к размеру */
+  font-size:clamp(3.5rem, 8vw, 6.5rem); 
   max-width:20ch; margin-inline:auto; margin-bottom:30px; 
   line-height: 1.1; color: var(--green-dark);
 }
 .hero h1 em{font-style:normal; color:var(--gold);}
 .hero p.lead{
-  font-size: 2rem; /* +50% к размеру */
+  font-size: 2rem; 
   max-width:50ch; margin:0 auto 50px; color:var(--ink-dark); 
   font-weight: 500;
 }
@@ -161,17 +157,27 @@ img,svg{max-width:100%}
    ============================================================ */
 section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 .section-head{text-align:center; max-width:70ch; margin:0 auto 50px}
-.section-head h2 { font-size: clamp(2.8rem, 6vw, 4.5rem); color: var(--green-dark); } /* +50% */
+.section-head h2 { font-size: clamp(2.8rem, 6vw, 4.5rem); color: var(--green-dark); }
 .kicker{font-size:1.2rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); font-weight:800; margin-bottom:12px; display:block; text-align: center;}
 
-.about-inner{max-width:900px; margin-inline:auto; text-align:center;}
-.about-inner p { font-size: 1.8rem; color: var(--ink-soft); line-height: 1.8; } /* +50% */
+/* БЕЛАЯ ПОДЛОЖКА ДЛЯ СЕКЦИИ "О САЙТЕ" */
+.about-inner{
+  max-width:900px; 
+  margin-inline:auto; 
+  text-align:center;
+  background: rgba(255, 255, 255, 0.95); /* Белый фон */
+  padding: 50px 40px;
+  border-radius: var(--radius);
+  box-shadow: 0 15px 40px -15px rgba(0,0,0,0.15);
+  border: 1px solid var(--line);
+}
+.about-inner p { font-size: 1.8rem; color: var(--ink-soft); line-height: 1.8; margin-bottom: 0;}
 
 .steps{display:flex; flex-wrap: wrap; justify-content: center; gap:30px;}
 .step{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:36px; width: 350px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center;}
 .step-num{display:inline-flex; align-items:center; justify-content:center; width:60px; height:60px; border-radius:50%; background:#f0f7f3; color:var(--green); font-size:2rem; font-weight:700; margin-bottom:20px;}
-.step h3 { font-size: 2rem; color: var(--green-dark); } /* +50% */
-.step p { font-size: 1.6rem; color: var(--ink-soft); } /* +50% */
+.step h3 { font-size: 2rem; color: var(--green-dark); }
+.step p { font-size: 1.6rem; color: var(--ink-soft); }
 
 /* ============================================================
    ОБЪЕКТЫ
@@ -192,19 +198,21 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 .ar-badge{position:absolute; top:15px; right:15px; background:var(--gold); color:#fff; font-size:1rem; font-weight:800; padding:6px 14px; border-radius:999px; z-index: 2; letter-spacing: 1px;}
 
 .card-body{padding:28px; display:flex; flex-direction:column; flex:1; text-align: center;}
-.card-body h3{font-size:2.2rem; margin:0 0 15px; color: var(--green-dark);} /* +50% */
-.card-desc{color:var(--ink-soft); font-size:1.5rem; flex:1; margin:0 0 20px;} /* +50% */
+.card-body h3{font-size:2.2rem; margin:0 0 15px; color: var(--green-dark);}
+.card-desc{color:var(--ink-soft); font-size:1.5rem; flex:1; margin:0 0 20px;}
 
+/* РАСШИРЕННОЕ ОПИСАНИЕ */
 .card-extra {
-  background: #f9fbf9; padding: 16px; border-radius: 8px; font-size: 1.3rem; /* +50% */
-  color: #555; margin-bottom: 24px; border-left: 4px solid var(--gold); text-align: left;
+  background: #f9fbf9; padding: 16px; border-radius: 8px; font-size: 1.2rem; 
+  color: #444; margin-bottom: 24px; border-left: 4px solid var(--gold); text-align: left;
+  line-height: 1.5;
 }
 .card-extra strong { color: var(--green-dark); }
 
 .card-actions { display: flex; gap: 12px; }
 .btn-action {
   flex: 1; display: inline-flex; align-items: center; justify-content: center;
-  padding: 14px 10px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 1.3rem; font-weight: bold; /* +50% */
+  padding: 14px 10px; border-radius: 12px; cursor: pointer; font-family: inherit; font-size: 1.3rem; font-weight: bold; 
   transition: .22s; border: 2px solid transparent; text-align: center;
 }
 .btn-3d { background: #f4f8f6; color: var(--green-dark); border-color: #dbe6e0; }
@@ -230,33 +238,39 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
    МОБИЛЬНАЯ АДАПТАЦИЯ
    ============================================================ */
 @media (max-width: 768px){
-  .top-controls { top: 10px; padding: 0 10px; }
+  .music-btn { top: 10px; left: 10px; width: 48px; height: 48px; }
+  .lang-switch-wrapper { top: 10px; right: 10px; }
+  .lang-switch button { font-size: 0.9rem; padding: 8px 16px; }
   
-  /* На мобильных делаем чуть меньше, чтобы влезало в экран, но крупнее, чем было */
-  .hero h1 { font-size: 3rem; margin-bottom: 20px; }
-  .hero p.lead { font-size: 1.4rem; margin-bottom: 30px; }
+  .hero { min-height: 90vh; padding: 40px 15px; }
+  .hero h1 { font-size: 2.8rem; margin-bottom: 20px; }
+  .hero p.lead { font-size: 1.3rem; margin-bottom: 30px; }
   
   .hero-nav { flex-direction: column; width: 100%; max-width: 320px; gap: 12px; }
-  .hero-nav a { width: 100%; padding: 14px 10px; font-size: 1.3rem; }
+  .hero-nav a { width: 100%; padding: 14px 10px; font-size: 1.2rem; }
   
   section { padding: 50px 0; }
   .section-head { margin-bottom: 30px; }
-  .section-head h2 { font-size: 2.4rem; }
-  .about-inner p { font-size: 1.4rem; }
+  .section-head h2 { font-size: 2.2rem; }
+  
+  /* Мобильная подложка "О сайте" */
+  .about-inner { padding: 30px 20px; }
+  .about-inner p { font-size: 1.3rem; }
   
   .step { width: 100%; padding: 24px; }
-  .step h3 { font-size: 1.8rem; }
-  .step p { font-size: 1.3rem; }
+  .step h3 { font-size: 1.6rem; }
+  .step p { font-size: 1.2rem; }
 
   .card { width: 100%; }
   .card-art { height: 240px; }
   .card-body { padding: 20px; }
   .card-body h3 { font-size: 1.8rem; }
-  .card-desc { font-size: 1.3rem; }
-  .card-extra { font-size: 1.1rem; }
+  .card-desc { font-size: 1.2rem; }
+  
+  .card-extra { font-size: 1rem; padding: 12px; }
   
   .card-actions { flex-direction: column; gap: 10px; }
-  .btn-action { width: 100%; padding: 14px 10px; font-size: 1.2rem; }
+  .btn-action { width: 100%; padding: 14px 10px; font-size: 1.1rem; }
   
   .modal-box { height: 85vh; width: 100%; border-radius: 20px; }
   .modal-header { padding: 15px; }
@@ -267,34 +281,35 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
 </head>
 <body id="top">
 
-<!-- ФИКСИРОВАННЫЕ СЛОИ ФОНА (Чтобы не пропадали при скролле) -->
+<!-- ФИКСИРОВАННЫЕ СЛОИ ФОНА -->
 <div class="bg-image-layer"></div>
 <div class="bg-overlay-layer"></div>
 
-<!-- УПРАВЛЕНИЕ: МУЗЫКА (СЛЕВА) И ЯЗЫК (СПРАВА) -->
-<div class="top-controls">
-  <button id="musicToggle" class="music-btn" title="Включить/выключить музыку">
-    <svg class="icon-off" viewBox="0 0 24 24">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <line x1="23" y1="9" x2="17" y2="15"></line>
-      <line x1="17" y1="9" x2="23" y2="15"></line>
-    </svg>
-    <svg class="icon-on" viewBox="0 0 24 24">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-    </svg>
-  </button>
-
-  <div class="lang-switch">
-    <button type="button" data-lang-btn="sah" class="active">Сахалыы</button>
-    <button type="button" data-lang-btn="ru">Русский</button>
-  </div>
-</div>
+<!-- КНОПКА МУЗЫКИ (ЗАКРЕПЛЕНА СЛЕВА) -->
+<button id="musicToggle" class="music-btn" title="Включить/выключить музыку">
+  <svg class="icon-off" viewBox="0 0 24 24">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <line x1="23" y1="9" x2="17" y2="15"></line>
+    <line x1="17" y1="9" x2="23" y2="15"></line>
+  </svg>
+  <svg class="icon-on" viewBox="0 0 24 24">
+    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+  </svg>
+</button>
 
 <main>
   <!-- ГЛАВНЫЙ ЭКРАН -->
   <section class="hero">
+    <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ (СПРАВА, НЕ ЗАКРЕПЛЕН) -->
+    <div class="lang-switch-wrapper">
+      <div class="lang-switch">
+        <button type="button" data-lang-btn="sah" class="active">Сахалыы</button>
+        <button type="button" data-lang-btn="ru">Русский</button>
+      </div>
+    </div>
+
     <div class="wrap">
       <h1>
         <span data-ru="Живая культура Саха" data-sah="Саха тыыннаах культурата">Саха тыыннаах культурата</span><br>
@@ -310,14 +325,16 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
     </div>
   </section>
 
-  <!-- О САЙТЕ -->
+  <!-- О САЙТЕ (С БЕЛОЙ ПОДЛОЖКОЙ) -->
   <section id="about">
-    <div class="wrap about-inner">
-      <span class="kicker" data-ru="О сайте" data-sah="Сайт туһунан">Сайт туһунан</span>
-      <h2 data-ru="Сохраняем культуру" data-sah="Культураны харыстыыбыт">Культураны харыстыыбыт</h2>
-      <p data-ru="«Сахалыы AR» — просветительский проект, который знакомит с предметами традиционного быта народа Саха. Каждый объект оцифрован в 3D и доступен в дополненной реальности без специального оборудования." data-sah="«Сахалыы AR» — саха норуотун былыргы олоҕун-дьаһаҕын кытта билиһиннэрэр сырдатар бырайыак. Хас биирдии оҥоһук 3D-га оҥоһуллан, эбиллибит дьиҥнээхтээһиҥҥэ көстөр — анал тэрилэ суох.">
-        «Сахалыы AR» — просветительский проект, который знакомит с предметами традиционного быта народа Саха. Каждый объект оцифрован в 3D и доступен в дополненной реальности без специального оборудования.
-      </p>
+    <div class="wrap">
+      <div class="about-inner">
+        <span class="kicker" data-ru="О сайте" data-sah="Сайт туһунан">Сайт туһунан</span>
+        <h2 data-ru="Сохраняем культуру" data-sah="Культураны харыстыыбыт">Культураны харыстыыбыт</h2>
+        <p data-ru="«Сахалыы AR» — просветительский проект, который знакомит с предметами традиционного быта народа Саха. Каждый объект оцифрован в 3D и доступен в дополненной реальности без специального оборудования." data-sah="«Сахалыы AR» — саха норуотун былыргы олоҕун-дьаһаҕын кытта билиһиннэрэр сырдатар бырайыак. Хас биирдии оҥоһук 3D-га оҥоһуллан, эбиллибит дьиҥнээхтээһиҥҥэ көстөр — анал тэрилэ суох.">
+          «Сахалыы AR» — просветительский проект, который знакомит с предметами традиционного быта народа Саха. Каждый объект оцифрован в 3D и доступен в дополненной реальности без специального оборудования.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -348,7 +365,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
     </div>
   </section>
 
-  <!-- ОБЪЕКТЫ -->
+  <!-- ОБЪЕКТЫ (РАСШИРЕННЫЕ ОПИСАНИЯ) -->
   <section id="objects" class="objects-section" style="border-bottom: none;">
     <div class="wrap">
       <div class="section-head">
@@ -366,8 +383,8 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           <div class="card-body">
             <h3><span data-ru="Хомус" data-sah="Хомус">Хомус</span></h3>
             <p class="card-desc" data-ru="Древний язычковый музыкальный инструмент." data-sah="Былыргы тыллаах музыкальнай инструмент.">Былыргы тыллаах музыкальнай инструмент.</p>
-            <div class="card-extra" data-ru="<strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды." data-sah="<strong>Материал:</strong> тимир. <strong>Туттуллуута:</strong> оонньуу, үгэс.">
-              <strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды.
+            <div class="card-extra" data-ru="<strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды. Считается, что его звук очищает душу, изгоняет злых духов и соединяет человека с природой." data-sah="<strong>Материал:</strong> тимир. <strong>Туттуллуута:</strong> оонньуу, үгэс. Кини дорҕооно дууһаны ыраастыыр, айыыны-күтүөнү тэйитэр уонна киһини айылҕалыын холбуур диэн ааҕыллар.">
+              <strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды. Считается, что его звук очищает душу, изгоняет злых духов и соединяет человека с природой.
             </div>
             <div class="card-actions">
               <button class="btn-action btn-3d" type="button" data-name-ru="Хомус" data-name-sah="Хомус" data-model="models/khomus.glb">
@@ -389,8 +406,8 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           <div class="card-body">
             <h3><span data-ru="Камелек" data-sah="Кэмэлэк">Кэмэлэк</span></h3>
             <p class="card-desc" data-ru="Традиционный якутский очаг." data-sah="Саха былыргы кэмэлэгэ.">Саха былыргы кэмэлэгэ.</p>
-            <div class="card-extra" data-ru="<strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка." data-sah="<strong>Материал:</strong> буор, таас. <strong>Туттуллуута:</strong> ититии, ас астааһын.">
-              <strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка.
+            <div class="card-extra" data-ru="<strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка. Являлся сердцем якутского дома (балагана), вокруг него собиралась вся семья для приема пищи и бесед." data-sah="<strong>Материал:</strong> буор, таас. <strong>Туттуллуута:</strong> ититии, ас астааһын. Саха балаҕанын сүрүн уйата буолар, кэргэн-дьон аһыыр уонна кэпсэтэр сирэ.">
+              <strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка. Являлся сердцем якутского дома (балагана), вокруг него собиралась вся семья.
             </div>
             <div class="card-actions">
               <button class="btn-action btn-3d" type="button" data-name-ru="Камелек" data-name-sah="Кэмэлэк" data-model="models/kemelek.glb">
@@ -412,8 +429,8 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           <div class="card-body">
             <h3><span data-ru="Ытык" data-sah="Ытык">Ытык</span></h3>
             <p class="card-desc" data-ru="Священный предмет традиционного быта." data-sah="Ытык оҥоһук.">Ытык оҥоһук.</p>
-            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево, металл. <strong>Использование:</strong> обряды." data-sah="<strong>Материал:</strong> мас, тимир. <strong>Туттуллуута:</strong> үгэс.">
-              <strong>Материал:</strong> дерево, металл. <strong>Использование:</strong> обряды.
+            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево, металл. <strong>Использование:</strong> обряды. Священные предметы (например, коновязь сэргэ) служили оберегом для семьи и символизировали связь поколений." data-sah="<strong>Материал:</strong> мас, тимир. <strong>Туттуллуута:</strong> үгэс. Ытык оҥоһуктар (холобур, сэргэ) ыалы көмүскүүр уонна көлүөнэлэри холбуур бэлиэ буолаллар.">
+              <strong>Материал:</strong> дерево, металл. <strong>Использование:</strong> обряды. Священные предметы (например, сэргэ) служили оберегом для семьи.
             </div>
             <div class="card-actions">
               <button class="btn-action btn-3d" type="button" data-name-ru="Ытык" data-name-sah="Ытык" data-model="models/ytyk.glb">
@@ -435,8 +452,8 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           <div class="card-body">
             <h3><span data-ru="Кытыйа" data-sah="Кытыйа">Кытыйа</span></h3>
             <p class="card-desc" data-ru="Деревянная чаша для кумыса." data-sah="Кымыс иһэр мас чааскы.">Кымыс иһэр мас чааскы.</p>
-            <div class="card-extra" data-ru="<strong>Материал:</strong> берёза. <strong>Использование:</strong> питьё кумыса." data-sah="<strong>Материал:</strong> хатыҥ. <strong>Туттуллуута:</strong> кымыс иһии.">
-              <strong>Материал:</strong> береза. <strong>Использование:</strong> питьё кумыса.
+            <div class="card-extra" data-ru="<strong>Материал:</strong> берёза. <strong>Использование:</strong> питьё кумыса. Изготавливалась из цельного куска дерева. В ней подавали кумыс гостям, выражая почтение и гостеприимство." data-sah="<strong>Материал:</strong> хатыҥ. <strong>Туттуллуута:</strong> кымыс иһии. Бүтүн мастан оҥоһуллар. Кымыһы ыалдьыттарга күндүлээһин уонна ытыктабыл бэлиэтин курдук туттуллар.">
+              <strong>Материал:</strong> береза. <strong>Использование:</strong> питьё кумыса. В ней подавали кумыс гостям, выражая почтение и гостеприимство.
             </div>
             <div class="card-actions">
               <button class="btn-action btn-3d" type="button" data-name-ru="Кытыйа" data-name-sah="Кытыйа" data-model="models/kytyia.glb">
@@ -458,8 +475,8 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           <div class="card-body">
             <h3><span data-ru="Чороон" data-sah="Чороон">Чороон</span></h3>
             <p class="card-desc" data-ru="Традиционный якутский кубок для кумыса." data-sah="Кымыс иһэр саха чорооно.">Кымыс иһэр саха чорооно.</p>
-            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево. <strong>Использование:</strong> праздники, ысыах." data-sah="<strong>Материал:</strong> мас. <strong>Туттуллуута:</strong> ыһыах, үөрүү.">
-              <strong>Материал:</strong> дерево. <strong>Использование:</strong> праздники, ысыах.
+            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево. <strong>Использование:</strong> праздники, ысыах. Имеет изящную форму и часто украшается резьбой. Используется для ритуального питья кумыса во время национального праздника Ысыах." data-sah="<strong>Материал:</strong> мас. <strong>Туттуллуута:</strong> ыһыах, үөрүү. Кэрэ формалаах уонна ойуунан киэргэтиллэр. Ыһыах кэмигэр кымыс иһэргэ туттуллар.">
+              <strong>Материал:</strong> дерево. <strong>Использование:</strong> праздники, ысыах. Имеет изящную форму, часто украшается резьбой и используется во время Ысыаха.
             </div>
             <div class="card-actions">
               <button class="btn-action btn-3d" type="button" data-name-ru="Чороон" data-name-sah="Чороон" data-model="models/choroon.glb">
@@ -525,8 +542,6 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
     var modelPath = btn.getAttribute('data-model');
 
     modalObject.textContent = currentLang === 'ru' ? nameRu : nameSah;
-    
-    // Очищаем контейнер, создавая модель заново (решает баг с зависанием)
     viewerContainer.innerHTML = '';
 
     var newModelViewer = document.createElement('model-viewer');

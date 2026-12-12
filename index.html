@@ -10,7 +10,8 @@
    ЦВЕТА И ПЕРЕМЕННЫЕ
    ============================================================ */
 :root{
-  --bg-overlay: rgba(253, 251, 247, 0.80); 
+  /* Сделали фон еще прозрачнее (было 0.80, стало 0.65), чтобы орнамент было видно */
+  --bg-overlay: rgba(253, 251, 247, 0.65); 
   --card:       #ffffff;
   --ink:        #1a2f25; 
   --ink-soft:   #4a5e53;
@@ -32,10 +33,12 @@ body{
   height: 100%;
   background-color: #f4ecdd; 
   background-image: url('images/ornament.jpg'); 
-  background-size: cover;
-  background-position: center;
+  
+  /* Уменьшили узор (250px), чтобы он чаще повторялся и был заметнее */
+  background-size: 250px; 
+  background-position: top center;
   background-attachment: fixed;
-  background-repeat: no-repeat;
+  background-repeat: repeat;
 }
 
 body::before {
@@ -44,7 +47,7 @@ body::before {
   inset: 0;
   background: var(--bg-overlay);
   z-index: -1;
-  backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px); /* Легкое размытие, чтобы текст не сливался */
 }
 
 h1,h2,h3,h4{font-family: "Times New Roman", Times, serif; line-height:1.2; margin:0 0 .5em;}
@@ -54,26 +57,27 @@ img,svg{max-width:100%}
 .wrap{width:min(1200px, 100% - 40px); margin-inline:auto;}
 
 /* ============================================================
-   УПРАВЛЕНИЕ: ЯЗЫК И МУЗЫКА
+   УПРАВЛЕНИЕ: ЯЗЫК (СПРАВА) И МУЗЫКА (СЛЕВА)
    ============================================================ */
 .top-controls {
-  position: fixed; top: 20px; right: 20px; z-index: 100;
-  display: flex; gap: 15px; align-items: center;
+  position: fixed; 
+  top: 20px; 
+  left: 0;
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+  z-index: 100;
+  display: flex; 
+  justify-content: space-between; /* Разносим кнопки по краям */
+  align-items: flex-start;
+  pointer-events: none; /* Клики проходят сквозь пустую область */
 }
-.lang-switch{
-  display:flex; border:2px solid var(--green); border-radius:999px; overflow:hidden; background: #fff;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-.lang-switch button{
-  font:inherit; font-family: "Times New Roman", Times, serif; font-size:1rem; font-weight: 700; border:0; background:transparent; cursor:pointer; 
-  padding:10px 20px; color:var(--green); transition:.2s;
-}
-.lang-switch button:hover{background: #f0f7f3;}
-.lang-switch button.active{background:var(--green); color:#fff;}
 
-/* ============================================================
-   КНОПКА МУЗЫКИ (Только контур, без заливки)
-   ============================================================ */
+.top-controls > * {
+  pointer-events: auto; /* Возвращаем клики самим кнопкам */
+}
+
+/* Кнопка музыки (слева) */
 .music-btn {
   width: 52px; height: 52px; 
   border-radius: 50%; 
@@ -85,32 +89,40 @@ img,svg{max-width:100%}
   transition: all 0.3s ease;
   padding: 0; 
 }
-
 .music-btn:hover { 
   transform: scale(1.08);
   background: var(--green);
-  box-shadow: 0 6px 20px rgba(44, 110, 73, 0.4);
 }
-
-/* Настройки для иконок (SVG) */
 .music-btn svg {
   width: 26px;
   height: 26px;
-  fill: none; /* Убрали заливку, теперь это просто контур */
-  stroke: var(--gold); /* Желтый контур */
+  fill: none; 
+  stroke: var(--gold); 
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: 0.3s;
 }
-
-/* Логика переключения иконок */
 .music-btn .icon-on { display: none; }
 .music-btn .icon-off { display: block; }
-
 .music-btn.playing .icon-on { display: block; }
 .music-btn.playing .icon-off { display: none; }
 
+/* Переключатель языка (справа) */
+.lang-switch{
+  display:flex; 
+  border:2px solid var(--green); 
+  border-radius:999px; 
+  overflow:hidden; 
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.lang-switch button{
+  font:inherit; font-family: "Times New Roman", Times, serif; font-size:1rem; font-weight: 700; border:0; background:transparent; cursor:pointer; 
+  padding:10px 20px; color:var(--green); transition:.2s;
+}
+.lang-switch button:hover{background: #f0f7f3;}
+.lang-switch button.active{background:var(--green); color:#fff;}
 
 /* ============================================================
    ГЛАВНЫЙ ЭКРАН
@@ -164,7 +176,7 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 /* ============================================================
    ОБЪЕКТЫ
    ============================================================ */
-.objects-section { background: rgba(255, 255, 255, 0.4); }
+.objects-section { background: rgba(255, 255, 255, 0.3); }
 .grid{display:flex; flex-wrap: wrap; justify-content: center; gap: 30px;}
 
 .card{
@@ -201,7 +213,7 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 .btn-ar:hover { background: var(--green-dark); }
 
 /* ============================================================
-   МОДАЛЬНОЕ ОКНО 3D
+   МОДАЛЬНОЕ ОКНО 3D/AR
    ============================================================ */
 .modal{position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(26, 47, 37, 0.9); backdrop-filter:blur(5px);}
 .modal.open{display:flex;}
@@ -210,13 +222,16 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 .modal-close:hover { background: #f0f0f0; }
 .modal-header{padding:20px; text-align:center; border-bottom:1px solid var(--line);}
 .modal-object{font-size:1.8rem; color:var(--green-dark); font-weight:bold; margin:0;}
+
+/* Контейнер для 3D-модели */
+#viewer-container { width: 100%; height: 100%; position: relative; }
 model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
 
 /* ============================================================
    МОБИЛЬНАЯ АДАПТАЦИЯ
    ============================================================ */
 @media (max-width: 768px){
-  .top-controls { top: 10px; right: 10px; gap: 10px; flex-direction: column; align-items: flex-end; }
+  .top-controls { top: 10px; padding: 0 10px; }
   .hero { min-height: 90vh; padding: 40px 15px; }
   .hero h1 { font-size: 2.2rem; margin-bottom: 15px; }
   .hero p.lead { font-size: 1.1rem; margin-bottom: 25px; }
@@ -233,7 +248,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   .card-body h3 { font-size: 1.4rem; }
   .card-actions { flex-direction: column; gap: 8px; }
   .btn-action { width: 100%; padding: 14px 10px; font-size: 1rem; }
-  .modal-box { height: 80vh; }
+  .modal-box { height: 85vh; width: 100%; border-radius: 20px; }
   .modal-header { padding: 15px; }
   .modal-object { font-size: 1.4rem; }
   .modal-close { top: 10px; right: 10px; font-size: 1.5rem; }
@@ -242,28 +257,27 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
 </head>
 <body id="top">
 
-<!-- УПРАВЛЕНИЕ: ЯЗЫК И МУЗЫКА -->
+<!-- УПРАВЛЕНИЕ: МУЗЫКА (СЛЕВА) И ЯЗЫК (СПРАВА) -->
 <div class="top-controls">
-  <div class="lang-switch">
-    <button type="button" data-lang-btn="sah" class="active">Сахалыы</button>
-    <button type="button" data-lang-btn="ru">Русский</button>
-  </div>
-  
-  <!-- Кнопка музыки (только контуры) -->
+  <!-- Кнопка музыки -->
   <button id="musicToggle" class="music-btn" title="Включить/выключить музыку">
-    <!-- Иконка БЕЗ звука (по умолчанию) -->
     <svg class="icon-off" viewBox="0 0 24 24">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <line x1="23" y1="9" x2="17" y2="15"></line>
       <line x1="17" y1="9" x2="23" y2="15"></line>
     </svg>
-    <!-- Иконка СО звуком -->
     <svg class="icon-on" viewBox="0 0 24 24">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
     </svg>
   </button>
+
+  <!-- Переключатель языка -->
+  <div class="lang-switch">
+    <button type="button" data-lang-btn="sah" class="active">Сахалыы</button>
+    <button type="button" data-lang-btn="ru">Русский</button>
+  </div>
 </div>
 
 <main>
@@ -450,16 +464,15 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   </section>
 </main>
 
-<!-- МОДАЛЬНОЕ ОКНО 3D -->
+<!-- МОДАЛЬНОЕ ОКНО 3D/AR -->
 <div class="modal" id="arModal">
   <div class="modal-box">
     <button class="modal-close" type="button" id="modalClose">×</button>
     <div class="modal-header">
       <h3 class="modal-object" id="arModalObject">—</h3>
     </div>
-    <model-viewer id="3d-viewer" src="" ar ar-modes="webxr scene-viewer quick-look" camera-controls shadow-intensity="1">
-      <button slot="ar-button" style="display:none;">AR</button>
-    </model-viewer>
+    <!-- Сюда JS будет вставлять свежую модель каждый раз -->
+    <div id="viewer-container"></div>
   </div>
 </div>
 
@@ -475,7 +488,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   var currentLang = 'sah';
   var modal = document.getElementById('arModal');
   var modalObject = document.getElementById('arModalObject');
-  var modelViewer = document.getElementById('3d-viewer');
+  var viewerContainer = document.getElementById('viewer-container');
 
   // --- ПЕРЕВОД ---
   function applyLang(lang) {
@@ -494,27 +507,40 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
     });
   });
 
-  // --- 3D И AR ---
+  // --- ИСПРАВЛЕННОЕ ОТКРЫТИЕ 3D/AR ---
   function openModal(btn, isAR) {
     var nameRu = btn.getAttribute('data-name-ru');
     var nameSah = btn.getAttribute('data-name-sah');
     var modelPath = btn.getAttribute('data-model');
 
     modalObject.textContent = currentLang === 'ru' ? nameRu : nameSah;
-    modelViewer.src = modelPath; 
     
+    // Очищаем контейнер от предыдущей модели (это решает баг с зависанием вращения)
+    viewerContainer.innerHTML = '';
+
+    // Создаем новую модель с нуля
+    var newModelViewer = document.createElement('model-viewer');
+    newModelViewer.setAttribute('src', modelPath);
+    newModelViewer.setAttribute('ar', '');
+    newModelViewer.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
+    newModelViewer.setAttribute('camera-controls', '');
+    newModelViewer.setAttribute('shadow-intensity', '1');
+    
+    // Добавляем стандартную кнопку AR внутри модели (на случай, если автозапуск заблокируется)
+    newModelViewer.innerHTML = '<button slot="ar-button" style="position:absolute; bottom:20px; right:20px; padding:12px 24px; background:#2c6e49; color:#fff; border:none; border-radius:99px; font-weight:bold; font-size:16px; cursor:pointer;">Смотреть в AR</button>';
+
+    // Вставляем модель на экран
+    viewerContainer.appendChild(newModelViewer);
+
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
 
+    // Если нажали "Навести камеру", пытаемся включить AR автоматически
     if (isAR) {
-      if (modelViewer.loaded) {
-        modelViewer.activateAR();
-      } else {
-        modelViewer.addEventListener('load', function onLoad() {
-          modelViewer.activateAR();
-          modelViewer.removeEventListener('load', onLoad);
-        });
-      }
+      newModelViewer.addEventListener('load', function onLoad() {
+        newModelViewer.activateAR();
+        newModelViewer.removeEventListener('load', onLoad);
+      });
     }
   }
 
@@ -529,7 +555,8 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   function closeModal() {
     modal.classList.remove('open');
     document.body.style.overflow = '';
-    modelViewer.src = ''; 
+    // Полностью удаляем модель при закрытии, чтобы освободить память
+    viewerContainer.innerHTML = ''; 
   }
   
   document.getElementById('modalClose').addEventListener('click', closeModal);

@@ -10,7 +10,7 @@
    ЦВЕТА И ПЕРЕМЕННЫЕ
    ============================================================ */
 :root{
-  --bg-overlay: rgba(253, 251, 247, 0.70); /* Прозрачность фона */
+  --bg-overlay: rgba(253, 251, 247, 0.70); 
   --card:       #ffffff;
   --ink:        #1a2f25; 
   --ink-soft:   #4a5e53;
@@ -41,9 +41,9 @@ body{
   inset: 0;
   z-index: -2;
   background-image: url('images/ornament.jpg'); 
-  background-size: cover; /* Растягивает картинку на весь экран */
+  background-size: cover; 
   background-position: center;
-  background-repeat: no-repeat; /* Убирает повторение */
+  background-repeat: no-repeat; 
 }
 .bg-overlay-layer {
   position: fixed;
@@ -65,7 +65,6 @@ img,svg{max-width:100%}
 /* ============================================================
    УПРАВЛЕНИЕ: МУЗЫКА (ФИКСИРОВАНА) И ЯЗЫК (В ПОТОКЕ)
    ============================================================ */
-/* Кнопка звука закреплена строго слева */
 .music-btn {
   position: fixed;
   top: 20px;
@@ -96,7 +95,6 @@ img,svg{max-width:100%}
 .music-btn.playing .icon-on { display: block; }
 .music-btn.playing .icon-off { display: none; }
 
-/* Язык справа, но не закреплен (скроллится вместе с сайтом) */
 .lang-switch-wrapper {
   position: absolute;
   top: 20px;
@@ -165,7 +163,7 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
   max-width:900px; 
   margin-inline:auto; 
   text-align:center;
-  background: rgba(255, 255, 255, 0.95); /* Белый фон */
+  background: rgba(255, 255, 255, 0.95); 
   padding: 50px 40px;
   border-radius: var(--radius);
   box-shadow: 0 15px 40px -15px rgba(0,0,0,0.15);
@@ -201,7 +199,6 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 .card-body h3{font-size:2.2rem; margin:0 0 15px; color: var(--green-dark);}
 .card-desc{color:var(--ink-soft); font-size:1.5rem; flex:1; margin:0 0 20px;}
 
-/* РАСШИРЕННОЕ ОПИСАНИЕ */
 .card-extra {
   background: #f9fbf9; padding: 16px; border-radius: 8px; font-size: 1.2rem; 
   color: #444; margin-bottom: 24px; border-left: 4px solid var(--gold); text-align: left;
@@ -253,7 +250,6 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   .section-head { margin-bottom: 30px; }
   .section-head h2 { font-size: 2.2rem; }
   
-  /* Мобильная подложка "О сайте" */
   .about-inner { padding: 30px 20px; }
   .about-inner p { font-size: 1.3rem; }
   
@@ -302,7 +298,6 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
 <main>
   <!-- ГЛАВНЫЙ ЭКРАН -->
   <section class="hero">
-    <!-- ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ (СПРАВА, НЕ ЗАКРЕПЛЕН) -->
     <div class="lang-switch-wrapper">
       <div class="lang-switch">
         <button type="button" data-lang-btn="sah" class="active">Сахалыы</button>
@@ -325,7 +320,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
     </div>
   </section>
 
-  <!-- О САЙТЕ (С БЕЛОЙ ПОДЛОЖКОЙ) -->
+  <!-- О САЙТЕ -->
   <section id="about">
     <div class="wrap">
       <div class="about-inner">
@@ -365,7 +360,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
     </div>
   </section>
 
-  <!-- ОБЪЕКТЫ (РАСШИРЕННЫЕ ОПИСАНИЯ) -->
+  <!-- ОБЪЕКТЫ -->
   <section id="objects" class="objects-section" style="border-bottom: none;">
     <div class="wrap">
       <div class="section-head">
@@ -374,69 +369,69 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
       </div>
 
       <div class="grid">
-        <!-- 1. ХОМУС -->
+        <!-- 1. ХОМУС / ВАРГАН -->
         <article class="card">
           <div class="card-art">
             <span class="ar-badge">AR</span>
-            <img src="images/khomus.png" alt="Хомус" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Хомус'">
+            <img src="images/khomus.png" alt="Варган" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Варган'">
           </div>
           <div class="card-body">
-            <h3><span data-ru="Хомус" data-sah="Хомус">Хомус</span></h3>
+            <h3><span data-ru="Варган" data-sah="Хомус">Хомус</span></h3>
             <p class="card-desc" data-ru="Древний язычковый музыкальный инструмент." data-sah="Былыргы тыллаах музыкальнай инструмент.">Былыргы тыллаах музыкальнай инструмент.</p>
             <div class="card-extra" data-ru="<strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды. Считается, что его звук очищает душу, изгоняет злых духов и соединяет человека с природой." data-sah="<strong>Материал:</strong> тимир. <strong>Туттуллуута:</strong> оонньуу, үгэс. Кини дорҕооно дууһаны ыраастыыр, айыыны-күтүөнү тэйитэр уонна киһини айылҕалыын холбуур диэн ааҕыллар.">
-              <strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды. Считается, что его звук очищает душу, изгоняет злых духов и соединяет человека с природой.
+              <strong>Материал:</strong> металл. <strong>Использование:</strong> игра, обряды. Считается, что его звук очищает душу и изгоняет злых духов.
             </div>
             <div class="card-actions">
-              <button class="btn-action btn-3d" type="button" data-name-ru="Хомус" data-name-sah="Хомус" data-model="models/khomus.glb">
+              <button class="btn-action btn-3d" type="button" data-name-ru="Варган" data-name-sah="Хомус" data-model="models/khomus.glb">
                 <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
               </button>
-              <button class="btn-action btn-ar" type="button" data-name-ru="Хомус" data-name-sah="Хомус" data-model="models/khomus.glb">
+              <button class="btn-action btn-ar" type="button" data-name-ru="Варган" data-name-sah="Хомус" data-model="models/khomus.glb">
                 <span data-ru="Навести камеру" data-sah="Камераны туруор">Камераны туруор</span>
               </button>
             </div>
           </div>
         </article>
 
-        <!-- 2. КАМЕЛЕК -->
+        <!-- 2. КӨМҮЛҮӨК / КАМЕЛЕК -->
         <article class="card">
           <div class="card-art">
             <span class="ar-badge">AR</span>
             <img src="images/kemelek.png" alt="Камелек" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Камелек'">
           </div>
           <div class="card-body">
-            <h3><span data-ru="Камелек" data-sah="Кэмэлэк">Кэмэлэк</span></h3>
-            <p class="card-desc" data-ru="Традиционный якутский очаг." data-sah="Саха былыргы кэмэлэгэ.">Саха былыргы кэмэлэгэ.</p>
-            <div class="card-extra" data-ru="<strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка. Являлся сердцем якутского дома (балагана), вокруг него собиралась вся семья для приема пищи и бесед." data-sah="<strong>Материал:</strong> буор, таас. <strong>Туттуллуута:</strong> ититии, ас астааһын. Саха балаҕанын сүрүн уйата буолар, кэргэн-дьон аһыыр уонна кэпсэтэр сирэ.">
-              <strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка. Являлся сердцем якутского дома (балагана), вокруг него собиралась вся семья.
+            <h3><span data-ru="Камелек" data-sah="Көмүлүөк">Көмүлүөк</span></h3>
+            <p class="card-desc" data-ru="Традиционный якутский очаг." data-sah="Саха былыргы оһоҕо.">Саха былыргы оһоҕо.</p>
+            <div class="card-extra" data-ru="<strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка. Являлся сердцем якутского дома (балагана), вокруг него собиралась вся семья." data-sah="<strong>Материал:</strong> буор, таас. <strong>Туттуллуута:</strong> ититии, ас астааһын. Саха балаҕанын сүрүн уйата буолар, кэргэн-дьон аһыыр уонна кэпсэтэр сирэ.">
+              <strong>Материал:</strong> глина, камень. <strong>Использование:</strong> обогрев, готовка. Был сердцем якутского дома, вокруг него собиралась вся семья.
             </div>
             <div class="card-actions">
-              <button class="btn-action btn-3d" type="button" data-name-ru="Камелек" data-name-sah="Кэмэлэк" data-model="models/kemelek.glb">
+              <button class="btn-action btn-3d" type="button" data-name-ru="Камелек" data-name-sah="Көмүлүөк" data-model="models/kemelek.glb">
                 <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
               </button>
-              <button class="btn-action btn-ar" type="button" data-name-ru="Камелек" data-name-sah="Кэмэлэк" data-model="models/kemelek.glb">
+              <button class="btn-action btn-ar" type="button" data-name-ru="Камелек" data-name-sah="Көмүлүөк" data-model="models/kemelek.glb">
                 <span data-ru="Навести камеру" data-sah="Камераны туруор">Камераны туруор</span>
               </button>
             </div>
           </div>
         </article>
 
-        <!-- 3. ЫТЫК -->
+        <!-- 3. ЫТЫК / МУТОВКА -->
         <article class="card">
           <div class="card-art">
             <span class="ar-badge">AR</span>
-            <img src="images/ytyk.png" alt="Ытык" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Ытык'">
+            <img src="images/ytyk.png" alt="Мутовка" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Мутовка'">
           </div>
           <div class="card-body">
-            <h3><span data-ru="Ытык" data-sah="Ытык">Ытык</span></h3>
-            <p class="card-desc" data-ru="Священный предмет традиционного быта." data-sah="Ытык оҥоһук.">Ытык оҥоһук.</p>
-            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево, металл. <strong>Использование:</strong> обряды. Священные предметы (например, коновязь сэргэ) служили оберегом для семьи и символизировали связь поколений." data-sah="<strong>Материал:</strong> мас, тимир. <strong>Туттуллуута:</strong> үгэс. Ытык оҥоһуктар (холобур, сэргэ) ыалы көмүскүүр уонна көлүөнэлэри холбуур бэлиэ буолаллар.">
-              <strong>Материал:</strong> дерево, металл. <strong>Использование:</strong> обряды. Священные предметы (например, сэргэ) служили оберегом для семьи.
+            <h3><span data-ru="Мутовка" data-sah="Ытык">Ытык</span></h3>
+            <p class="card-desc" data-ru="Предмет для взбивания кумыса." data-sah="Кымыһы ытытар тэрил.">Кымыһы ытытар тэрил.</p>
+            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево. <strong>Использование:</strong> взбивание кумыса. Служила для приготовления традиционного напитка и часто использовалась в обрядах." data-sah="<strong>Материал:</strong> мас. <strong>Туттуллуута:</strong> кымыс ытыы. Былыргы үгэстэргэ уонна кымыс оҥорууга туттуллар.">
+              <strong>Материал:</strong> дерево. <strong>Использование:</strong> взбивание кумыса. Служила для приготовления традиционного напитка и использовалась в обрядах.
             </div>
             <div class="card-actions">
-              <button class="btn-action btn-3d" type="button" data-name-ru="Ытык" data-name-sah="Ытык" data-model="models/ytyk.glb">
+              <button class="btn-action btn-3d" type="button" data-name-ru="Мутовка" data-name-sah="Ытык" data-model="models/ytyk.glb">
                 <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
               </button>
-              <button class="btn-action btn-ar" type="button" data-name-ru="Ытык" data-name-sah="Ытык" data-model="models/ytyk.glb">
+              <button class="btn-action btn-ar" type="button" data-name-ru="Мутовка" data-name-sah="Ытык" data-model="models/ytyk.glb">
                 <span data-ru="Навести камеру" data-sah="Камераны туруор">Камераны туруор</span>
               </button>
             </div>
@@ -452,7 +447,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           <div class="card-body">
             <h3><span data-ru="Кытыйа" data-sah="Кытыйа">Кытыйа</span></h3>
             <p class="card-desc" data-ru="Деревянная чаша для кумыса." data-sah="Кымыс иһэр мас чааскы.">Кымыс иһэр мас чааскы.</p>
-            <div class="card-extra" data-ru="<strong>Материал:</strong> берёза. <strong>Использование:</strong> питьё кумыса. Изготавливалась из цельного куска дерева. В ней подавали кумыс гостям, выражая почтение и гостеприимство." data-sah="<strong>Материал:</strong> хатыҥ. <strong>Туттуллуута:</strong> кымыс иһии. Бүтүн мастан оҥоһуллар. Кымыһы ыалдьыттарга күндүлээһин уонна ытыктабыл бэлиэтин курдук туттуллар.">
+            <div class="card-extra" data-ru="<strong>Материал:</strong> берёза. <strong>Использование:</strong> питьё кумыса. Изготавливалась из цельного куска дерева. В ней подавали кумыс гостям." data-sah="<strong>Материал:</strong> хатыҥ. <strong>Туттуллуута:</strong> кымыс иһии. Бүтүн мастан оҥоһуллар. Кымыһы ыалдьыттарга күндүлээһин бэлиэтэ.">
               <strong>Материал:</strong> береза. <strong>Использование:</strong> питьё кумыса. В ней подавали кумыс гостям, выражая почтение и гостеприимство.
             </div>
             <div class="card-actions">
@@ -466,23 +461,23 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           </div>
         </article>
 
-        <!-- 5. ЧОРООН -->
+        <!-- 5. ЧОРООН / ЧОРОН -->
         <article class="card">
           <div class="card-art">
             <span class="ar-badge">AR</span>
-            <img src="images/choroon.png" alt="Чороон" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Чороон'">
+            <img src="images/choroon.png" alt="Чорон" class="object-photo" onerror="this.src='https://placehold.co/400x300?text=Чорон'">
           </div>
           <div class="card-body">
-            <h3><span data-ru="Чороон" data-sah="Чороон">Чороон</span></h3>
+            <h3><span data-ru="Чорон" data-sah="Чороон">Чороон</span></h3>
             <p class="card-desc" data-ru="Традиционный якутский кубок для кумыса." data-sah="Кымыс иһэр саха чорооно.">Кымыс иһэр саха чорооно.</p>
-            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево. <strong>Использование:</strong> праздники, ысыах. Имеет изящную форму и часто украшается резьбой. Используется для ритуального питья кумыса во время национального праздника Ысыах." data-sah="<strong>Материал:</strong> мас. <strong>Туттуллуута:</strong> ыһыах, үөрүү. Кэрэ формалаах уонна ойуунан киэргэтиллэр. Ыһыах кэмигэр кымыс иһэргэ туттуллар.">
+            <div class="card-extra" data-ru="<strong>Материал:</strong> дерево. <strong>Использование:</strong> праздники, ысыах. Имеет изящную форму и часто украшается резьбой. Используется для ритуального питья кумыса во время Ысыаха." data-sah="<strong>Материал:</strong> мас. <strong>Туттуллуута:</strong> ыһыах, үөрүү. Кэрэ формалаах уонна ойуунан киэргэтиллэр. Ыһыах кэмигэр кымыс иһэргэ туттуллар.">
               <strong>Материал:</strong> дерево. <strong>Использование:</strong> праздники, ысыах. Имеет изящную форму, часто украшается резьбой и используется во время Ысыаха.
             </div>
             <div class="card-actions">
-              <button class="btn-action btn-3d" type="button" data-name-ru="Чороон" data-name-sah="Чороон" data-model="models/choroon.glb">
+              <button class="btn-action btn-3d" type="button" data-name-ru="Чорон" data-name-sah="Чороон" data-model="models/choroon.glb">
                 <span data-ru="Смотреть в 3D" data-sah="3D көр">3D көр</span>
               </button>
-              <button class="btn-action btn-ar" type="button" data-name-ru="Чороон" data-name-sah="Чороон" data-model="models/choroon.glb">
+              <button class="btn-action btn-ar" type="button" data-name-ru="Чорон" data-name-sah="Чороон" data-model="models/choroon.glb">
                 <span data-ru="Навести камеру" data-sah="Камераны туруор">Камераны туруор</span>
               </button>
             </div>

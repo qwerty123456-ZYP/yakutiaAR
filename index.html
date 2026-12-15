@@ -6,9 +6,6 @@
 <title>Сахалыы AR — Культура Саха</title>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
 <style>
-/* ============================================================
-   ЦВЕТА И ПЕРЕМЕННЫЕ
-   ============================================================ */
 :root{
   --bg-overlay: rgba(253, 251, 247, 0.70); 
   --card:       #ffffff;
@@ -35,9 +32,7 @@ body{
   flex-direction: column;
 }
 
-/* ============================================================
-   ФИКСИРОВАННЫЙ ФОН (СПЛОШНОЙ, БЕЗ ПОВТОРОВ)
-   ============================================================ */
+
 .bg-image-layer {
   position: fixed;
   inset: 0;
@@ -55,18 +50,14 @@ body{
   backdrop-filter: blur(2px);
 }
 
-/* ============================================================
-   ОБЩИЕ СТИЛИ И ВЫРАВНИВАНИЕ ПО ЦЕНТРУ
-   ============================================================ */
+
 h1,h2,h3,h4{font-family: "Times New Roman", Times, serif; line-height:1.2; margin:0 0 .5em; text-align: center;}
 p{margin:0 0 1em; text-align: center;} 
 a{color:inherit; text-decoration: none;} 
 img,svg{max-width:100%}
 .wrap{width:min(1200px, 100% - 40px); margin-inline:auto;}
 
-/* ============================================================
-   УПРАВЛЕНИЕ: МУЗЫКА (ФИКСИРОВАНА) И ЯЗЫК (В ПОТОКЕ)
-   ============================================================ */
+
 .music-btn {
   position: fixed;
   top: 20px;
@@ -118,9 +109,7 @@ img,svg{max-width:100%}
 .lang-switch button:hover{background: #f0f7f3;}
 .lang-switch button.active{background:var(--green); color:#fff;}
 
-/* ============================================================
-   ГЛАВНЫЙ ЭКРАН
-   ============================================================ */
+
 .hero{
   min-height: 100vh;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -152,9 +141,7 @@ img,svg{max-width:100%}
   box-shadow: 0 8px 20px -8px rgba(44, 110, 73, 0.5);
 }
 
-/* ============================================================
-   СЕКЦИИ
-   ============================================================ */
+
 section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 .section-head{text-align:center; max-width:70ch; margin:0 auto 50px}
 .section-head h2 { font-size: clamp(2.8rem, 6vw, 4.5rem); color: var(--green-dark); }
@@ -178,9 +165,7 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 .step h3 { font-size: 2rem; color: var(--green-dark); }
 .step p { font-size: 1.6rem; color: var(--ink-soft); }
 
-/* ============================================================
-   ОБЪЕКТЫ
-   ============================================================ */
+
 .objects-section { background: rgba(255, 255, 255, 0.2); }
 .grid{display:flex; flex-wrap: wrap; justify-content: center; gap: 30px;}
 
@@ -232,9 +217,7 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 .btn-ar { background: var(--green); color: #fff; border-color: var(--green); }
 .btn-ar:hover { background: var(--green-dark); }
 
-/* ============================================================
-   ПОДВАЛ (АВТОРСКИЕ ПРАВА)
-   ============================================================ */
+
 .site-footer {
   padding: 40px 20px;
   text-align: center;
@@ -252,9 +235,7 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
   color: var(--green-dark);
 }
 
-/* ============================================================
-   МОДАЛЬНОЕ ОКНО 3D/AR
-   ============================================================ */
+
 .modal{position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(26, 47, 37, 0.9); backdrop-filter:blur(5px);}
 .modal.open{display:flex;}
 .modal-box{background:#fff; border-radius:24px; width:min(800px,100%); height:min(600px, 90vh); position:relative; display:flex; flex-direction:column; overflow:hidden;}
@@ -266,9 +247,7 @@ section{padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.05);}
 #viewer-container { width: 100%; height: 100%; position: relative; }
 model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
 
-/* ============================================================
-   МОБИЛЬНАЯ АДАПТАЦИЯ
-   ============================================================ */
+
 @media (max-width: 768px){
   .music-btn { top: 10px; left: 10px; width: 48px; height: 48px; }
   .lang-switch-wrapper { top: 10px; right: 10px; }
@@ -315,11 +294,11 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
 </head>
 <body id="top">
 
-<!-- ФИКСИРОВАННЫЕ СЛОИ ФОНА -->
+
 <div class="bg-image-layer"></div>
 <div class="bg-overlay-layer"></div>
 
-<!-- КНОПКА ФОНОВОЙ МУЗЫКИ (ЗАКРЕПЛЕНА СЛЕВА) -->
+
 <button id="musicToggle" class="music-btn" title="Включить/выключить фоновую музыку">
   <svg class="icon-off" viewBox="0 0 24 24">
     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -334,7 +313,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
 </button>
 
 <main>
-  <!-- ГЛАВНЫЙ ЭКРАН -->
+  
   <section class="hero">
     <div class="lang-switch-wrapper">
       <div class="lang-switch">
@@ -398,7 +377,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
     </div>
   </section>
 
-  <!-- ОБЪЕКТЫ -->
+  
   <section id="objects" class="objects-section" style="border-bottom: none;">
     <div class="wrap">
       <div class="section-head">
@@ -407,7 +386,6 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
       </div>
 
       <div class="grid">
-        <!-- 1. ХОМУС / ВАРГАН -->
         <article class="card">
           <div class="card-art">
             <span class="ar-badge">AR</span>
@@ -437,7 +415,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           </div>
         </article>
 
-        <!-- 2. КӨМҮЛҮӨК / КАМЕЛЕК -->
+        
         <article class="card">
           <div class="card-art">
             <span class="ar-badge">AR</span>
@@ -460,7 +438,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           </div>
         </article>
 
-        <!-- 3. ЫТЫК / МУТОВКА -->
+        
         <article class="card">
           <div class="card-art">
             <span class="ar-badge">AR</span>
@@ -483,7 +461,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           </div>
         </article>
 
-        <!-- 4. КЫТЫЙА -->
+        
         <article class="card">
           <div class="card-art">
             <span class="ar-badge">AR</span>
@@ -506,7 +484,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
           </div>
         </article>
 
-        <!-- 5. ЧОРООН / ЧОРОН -->
+        
         <article class="card">
           <div class="card-art">
             <span class="ar-badge">AR</span>
@@ -533,14 +511,14 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   </section>
 </main>
 
-<!-- ПОДВАЛ (АВТОРСКИЕ ПРАВА) -->
+
 <footer class="site-footer">
   <div class="wrap">
     <p>Фон для сайта, музыка и картины объектов взяты из простора Интернета</p>
   </div>
 </footer>
 
-<!-- МОДАЛЬНОЕ ОКНО 3D/AR -->
+
 <div class="modal" id="arModal">
   <div class="modal-box">
     <button class="modal-close" type="button" id="modalClose">×</button>
@@ -551,7 +529,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   </div>
 </div>
 
-<!-- АУДИОФАЙЛЫ -->
+
 <audio id="bg-music" loop>
   <source src="audio/music.mp3" type="audio/mpeg">
 </audio>
@@ -566,7 +544,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   var modalObject = document.getElementById('arModalObject');
   var viewerContainer = document.getElementById('viewer-container');
 
-  // --- ПЕРЕВОД ---
+  
   function applyLang(lang) {
     currentLang = lang;
     document.querySelectorAll('[data-ru]').forEach(function (el) {
@@ -583,7 +561,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
     });
   });
 
-  // --- ИСПРАВЛЕННОЕ ОТКРЫТИЕ 3D/AR ---
+  
   function openModal(btn, isAR) {
     var nameRu = btn.getAttribute('data-name-ru');
     var nameSah = btn.getAttribute('data-name-sah');
@@ -631,7 +609,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
   document.getElementById('modalClose').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
 
-  // --- ФОНОВАЯ МУЗЫКА ---
+  
   var bgAudio = document.getElementById('bg-music');
   var musicBtn = document.getElementById('musicToggle');
   var isBgPlaying = false;
@@ -660,7 +638,7 @@ model-viewer { width: 100%; height: 100%; background-color: #f9f9f9; }
     if (bgAudio.paused) { playBgAudio(); } else { pauseBgAudio(); }
   });
 
-  // --- ЗВУК ХОМУСА ---
+  
   var khomusSound = document.getElementById('khomus-sound');
   var khomusSoundBtn = document.getElementById('khomusSoundBtn');
 
